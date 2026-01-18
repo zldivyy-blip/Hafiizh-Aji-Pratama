@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Love Letter — Hafiizh Aji Pratama</title>
+  <style>
+    :root{
+      --paper:#fbf5ec;
+      --ink:#1a1a1a;
+      --shadow: rgba(0,0,0,0.12);
+      --accent:#222;
+      font-synthesis: none;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#fff 0%,#eee 100%);font-family:Georgia, 'Times New Roman', serif;color:var(--ink)}
+
+    /* Center stage */
+    .stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+
+    /* Card container for flip */
+    .card{width:860px;max-width:92vw;height:560px;perspective:1600px}
+    .sheet{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 900ms cubic-bezier(.2,.9,.2,1)}
+    .card.flipped .sheet{transform:rotateY(180deg)}
+
+    .face{position:absolute;inset:0;border-radius:8px;box-shadow:0 12px 30px var(--shadow);backface-visibility:hidden;overflow:hidden}
+
+    /* Front (envelope) */
+    .front{background:linear-gradient(180deg, #fff 0%, #f7efe6 100%);border:1px solid #e6dfd6;padding:36px;display:flex;flex-direction:column}
+    .return{font-size:14px;color:#444;margin-bottom:14px}
+    .to{margin-top:auto}
+    .name{font-size:32px;letter-spacing:1px;font-weight:700}
+    .address{font-size:14px;color:#444;line-height:1.4;margin-top:6px}
+
+    /* Decorative vintage creases */
+    .front::before{content:'';position:absolute;left:40px;right:40px;top:50%;height:1px;background:linear-gradient(90deg,transparent,#eee,transparent);transform:rotate(-2deg);opacity:.6}
+
+    /* Sweet heart doodle */
+    .doodle-heart{width:60px;height:60px;fill:#d32f2f;position:absolute;top:60px;right:60px;opacity:0.8}
+
+    /* Back (inside letter) */
+    .back{background:var(--paper);transform:rotateY(180deg);border:1px solid #e6dfd6;padding:48px;display:flex;flex-direction:column;position:relative}
+    .back::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.03) 28px, rgba(0,0,0,0.03) 29px);pointer-events:none}
+    header.letter-head{display:flex;align-items:center;gap:16px}
+    .logo{width:84px;height:84px;border-radius:8px;background:#fff;border:1px solid #ddd;display:grid;place-items:center}
+    .doodle{width:64px;height:64px}
+    .salute{font-size:20px;font-weight:700}
+
+    .body{margin-top:18px;font-size:18px;line-height:1.6;color:var(--accent);max-width:80%;text-align:justify}
+    .body p{margin:12px 0}
+    .closing{margin-top:auto;margin-bottom:12px}
+    .signature{font-family:Georgia, serif;font-size:20px}
+
+    /* Paper texture lines */
+    .back::after{content:'';position:absolute;left:48px;right:48px;top:130px;height:1px;background:linear-gradient(90deg,transparent,#f0e7db,transparent);opacity:.6}
+
+    /* Small print */
+    .postscript{font-size:13px;color:#555;margin-top:12px}
+
+    /* Decorative heart */
+    .heart{position:absolute;top:20px;right:20px;width:24px;height:24px;fill:#d32f2f;opacity:0.7}
+
+    /* Responsive */
+    @media (max-width:640px){
+      .card{height:620px}
+      .body{font-size:16px}
+    }
+
+    /* nice flip hint */
+    .hint{position:absolute;left:20px;bottom:18px;color:#666;font-size:12px}
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="card" id="card" aria-label="Interactive letter card">
+      <div class="sheet">
+        <article class="face front" aria-hidden="false">
+          <!-- Sweet heart doodle -->
+          <svg class="doodle-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+
+          <div class="return">From: <strong>Yuki</strong></div>
+
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+            <div style="text-align:center;max-width:520px;width:100%;">
+              <div style="font-size:14px;color:#888;">To:</div>
+              <div class="to">
+                <div class="name">Hafiizh Aji Pratama</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hint">Click the letter to open / close</div>
+        </article>
+
+        <article class="face back" aria-hidden="true">
+          <svg class="heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <header class="letter-head">
+            <div>
+              <div class="salute">My Dearest Aji,</div>
+              <div style="font-size:13px;color:#666">January 18, 2026</div>
+            </div>
+          </header>
+
+          <div class="body">
+            I want you to know, that having you in my life makes everything brighter. Whenever I'm near you, even the hardest days feel worth living. I appreciate every little thing you do for me, like delivering snacks for me when I crave for it or when I'm feeling down, being there for me when I need you, and that you always ask how I feel. 
+
+            <p>I know I can be difficult sometimes, I might be stubborn, distant or too wrapped up in my negative feelings to show up the way you deserve but your presence makes everything better in an instant. But I've noticed that you've been carrying your own weight lately. I see your reposts, and I wish you'd be more honest about your feelings to me because I want to be there for you the way you do for me. Even when I feel really down, I'd still reach for you. So please whenever you feel down, you should know that I'm always here for you because you mean the world to me, and I love you so much</p>
+          </div>
+
+          <div class="closing">
+            <div class="signature">— Yuki</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+    <script>
+    (function(){
+      const card = document.getElementById('card');
+
+      function openLetter(){
+        const flipped = card.classList.toggle('flipped');
+        // adjust aria-hidden on faces
+        const faces = card.querySelectorAll('.face');
+        faces.forEach(f => {
+          if(f.classList.contains('front')) f.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+          if(f.classList.contains('back')) f.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+        });
+      }
+
+      // Allow clicking anywhere on the letter (front or back) to toggle open/close
+      const sheetEl = card.querySelector('.sheet');
+      sheetEl.addEventListener('click', (e) => {
+        const face = e.target.closest('.face');
+        if (!face) return;
+        openLetter();
+      });
+    })();
+  </script>
+</body>
+</html>
